@@ -14,7 +14,7 @@ Every page follows the discussions in real time, and the page of a discussion th
 
 ### Changed
 
-- **A real WebSocket first.** The live board opened long polling first and tried to upgrade. It now opens a WebSocket first and falls back to polling only where one cannot be opened, such as through this site's own `/socket.io` proxy.
+- **A real WebSocket when the API's address is set.** With `NEXT_PUBLIC_SOCKET_URL` the live board opens a WebSocket to the API first and falls back to long polling. Without it nothing changes: the board goes through this site's own `/socket.io` proxy on long polling.
 - **A discussion that has not started.** One block says when it starts: the day as a calendar tile, how far away it is, when the first team goes in, and that the page goes live by itself. Under it a strip holds the number of teams, the first and the last slot, and your own team and slot when you came from the team search. The schedule is a numbered row per slot.
 
 ### Fixed
