@@ -84,11 +84,19 @@ export const t = {
     back: "Subject",
     downloadSheet: "Download the sheet (PDF)",
     scheduleTitle: "Schedule",
-    starts: "Starts",
-    teams: "Teams",
+    /** Over the headline of a discussion that has not started, by how many days away its date is. */
+    startsToday: "Starts today",
+    startsTomorrow: "Starts tomorrow",
+    startsIn: (days: number) => `Starts in ${days} days`,
+    /** Its date has passed and the TA has not started it. */
+    notStartedYet: "Waiting for the TA to start",
+    firstTeamAt: (time: string) => `First team at ${time}`,
+    noSchedule: "The schedule is not ready yet",
+    goesLive: "This page turns into the live queue by itself when the TA starts. No need to reload.",
     firstSlot: "First slot",
     lastSlot: "Last slot",
-    readOnly: "The schedule is read-only. The live queue starts when the TA starts the discussion.",
+    yourTeam: "Your team",
+    inSlotOrder: "in slot order",
     team: "Team",
     time: "Time",
     noTeams: "No teams in the schedule.",
@@ -319,6 +327,12 @@ export function clockTime(iso: string): string {
   if (Number.isNaN(d.getTime())) return "";
   return joined(new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Africa/Cairo" }).format(d));
 }
+
+/** Today in Cairo as YYYY-MM-DD, the form session dates use. */
+export const cairoToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
+
+/** Whole days from today in Cairo to a YYYY-MM-DD date; negative when it has passed. */
+export const daysUntil = (date: string) => Math.round((Date.parse(date) - Date.parse(cairoToday())) / 86_400_000);
 
 /** YYYY-MM-DD as the three lines of a calendar tile: "Thu", "26", "Nov". */
 export function dateParts(date: string): { weekday: string; day: string; month: string } {
