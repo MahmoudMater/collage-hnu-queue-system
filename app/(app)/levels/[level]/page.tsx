@@ -7,6 +7,7 @@ import { LevelSwitch } from "@/components/LevelSwitch";
 import { ListSkeleton } from "@/components/ListSkeleton";
 import { Arriving, Leaving, PageTransition, forward } from "@/components/PageTransition";
 import { StateMessage } from "@/components/StateMessage";
+import { LiveRefresh } from "@/components/live/LiveRefresh";
 import { apiGet } from "@/lib/api";
 import { pageMeta } from "@/lib/seo";
 import { sessionsCount, t } from "@/lib/strings";
@@ -48,6 +49,7 @@ async function LevelContent({ params }: { params: Promise<{ level: string }> }) 
   const { subjects } = await apiGet<SubjectsResponse>(`/api/v1/discussions/subjects?level=${level}`);
   return (
     <>
+      <LiveRefresh />
       <Breadcrumbs
         items={[
           { name: t.appName, path: "/" },

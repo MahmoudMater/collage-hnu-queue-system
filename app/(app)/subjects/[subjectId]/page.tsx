@@ -7,6 +7,7 @@ import { ListSkeleton } from "@/components/ListSkeleton";
 import { Arriving, Leaving, PageTransition, forward } from "@/components/PageTransition";
 import { StateMessage } from "@/components/StateMessage";
 import { StatusBadge } from "@/components/StatusBadge";
+import { LiveRefresh } from "@/components/live/LiveRefresh";
 import { PaceNote } from "@/components/live/PaceNote";
 import { TeamSearch } from "@/components/TeamSearch";
 import { apiGet, orNull } from "@/lib/api";
@@ -62,6 +63,7 @@ async function SubjectContent({ params }: { params: Promise<{ subjectId: string 
   const live = sessions.filter((s) => s.status === "RUNNING").length;
   return (
     <>
+      <LiveRefresh subjectId={subject.id} />
       <Breadcrumbs
         items={[
           { name: t.appName, path: "/" },

@@ -6,6 +6,7 @@ import { Arriving, Leaving, PageTransition } from "@/components/PageTransition";
 import { StateMessage } from "@/components/StateMessage";
 import { StatusBadge } from "@/components/StatusBadge";
 import { LiveBoard } from "@/components/live/LiveBoard";
+import { LiveRefresh } from "@/components/live/LiveRefresh";
 import { apiGet, orNull } from "@/lib/api";
 import { pageMeta } from "@/lib/seo";
 import { dateParts, formatDate, formatTime, t } from "@/lib/strings";
@@ -119,6 +120,8 @@ async function SessionContent({ params, searchParams }: Props) {
         </div>
       ) : null}
 
+      {/* Before it starts the page is plain HTML; this renders it again when the TA changes or starts it. */}
+      {notStarted ? <LiveRefresh sessionId={session.id} /> : null}
       {notStarted ? <h2 className="dq-section-title dq-overline mt-6">{t.session.scheduleTitle}</h2> : null}
       {!notStarted ? null : teams.length === 0 ? (
         <StateMessage empty title={t.session.noTeams} body="" />
