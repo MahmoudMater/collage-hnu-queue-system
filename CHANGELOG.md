@@ -2,6 +2,25 @@
 
 What changed on the discussion queue site, newest first. Dates are in Cairo time.
 
+## 2026-12-09
+
+Every page follows the discussions in real time, and the page of a discussion that has not started is redesigned.
+
+### Added
+
+- **Lists update by themselves.** A subject's page and a level's page are drawn again in place when a discussion in them is confirmed, started, put on a break, ended or cancelled, with no reload.
+- **A waiting discussion updates by itself.** The page of a discussion that has not started turns into the live queue when the TA starts it, shows a table that was confirmed again, and says the page does not exist when the discussion is cancelled.
+- **`NEXT_PUBLIC_SOCKET_URL`.** The API's own live address. Set it in production so the board uses a real WebSocket.
+
+### Changed
+
+- **A real WebSocket first.** The live board opened long polling first and tried to upgrade. It now opens a WebSocket first and falls back to polling only where one cannot be opened, such as through this site's own `/socket.io` proxy.
+- **A discussion that has not started.** One block says when it starts: the day as a calendar tile, how far away it is, when the first team goes in, and that the page goes live by itself. Under it a strip holds the number of teams, the first and the last slot, and your own team and slot when you came from the team search. The schedule is a numbered row per slot.
+
+### Fixed
+
+- **A missing or cancelled discussion** drew the header and the footer twice.
+
 ## 2026-11-26
 
 A full redesign of the site: a black and yellow look, a landing page, new layouts for every screen, and motion.
