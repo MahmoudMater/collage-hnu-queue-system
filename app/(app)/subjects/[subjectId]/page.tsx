@@ -7,11 +7,12 @@ import { ListSkeleton } from "@/components/ListSkeleton";
 import { Arriving, Leaving, PageTransition, forward } from "@/components/PageTransition";
 import { StateMessage } from "@/components/StateMessage";
 import { StatusBadge } from "@/components/StatusBadge";
+import { LiveRefresh } from "@/components/live/LiveRefresh";
 import { PaceNote } from "@/components/live/PaceNote";
 import { TeamSearch } from "@/components/TeamSearch";
 import { apiGet, orNull } from "@/lib/api";
 import { pageMeta } from "@/lib/seo";
-import { dateParts, formatDate, t, teamsWord } from "@/lib/strings";
+import { cairoToday, dateParts, formatDate, t, teamsWord } from "@/lib/strings";
 import type { SessionCard, SessionCardsResponse } from "@/lib/types";
 
 const sessionsOf = (subjectId: string) =>
@@ -48,9 +49,6 @@ export default function SubjectPage({ params }: { params: Promise<{ subjectId: s
   );
 }
 
-/** Today in Cairo as YYYY-MM-DD, the form session dates use. */
-const cairoToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
-
 async function SubjectContent({ params }: { params: Promise<{ subjectId: string }> }) {
   const { subjectId } = await params;
   const { subject, sessions } = await sessionsOf(subjectId);
@@ -62,6 +60,7 @@ async function SubjectContent({ params }: { params: Promise<{ subjectId: string 
   const live = sessions.filter((s) => s.status === "RUNNING").length;
   return (
     <>
+      <LiveRefresh subjectId={subject.id} />
       <Breadcrumbs
         items={[
           { name: t.appName, path: "/" },

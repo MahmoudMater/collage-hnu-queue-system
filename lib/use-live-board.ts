@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { io } from "socket.io-client";
 import { clientGet } from "./api";
+import { liveSocket } from "./live-socket";
 import type { LiveBroadcast, LiveSnapshot } from "./types";
 
 export type Connection = "connecting" | "live" | "lost";
@@ -43,8 +43,7 @@ export function useLiveBoard(sessionId: string, initial: LiveSnapshot) {
   }, [apply, sessionId]);
 
   useEffect(() => {
-    const url = process.env.NEXT_PUBLIC_SOCKET_URL ?? `${window.location.origin}/discussions`;
-    const socket = io(url, { auth: { sessionId } });
+    const socket = liveSocket({ sessionId });
     let seenConnect = false;
     socket.on("connect", () => {
       setConnection("live");
