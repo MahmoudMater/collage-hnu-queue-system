@@ -49,7 +49,6 @@ export default function Home() {
     <div className="dq-lp dq-shell">
       <SiteHeader>
         <a href="#how">{L.nav.how}</a>
-        <a href="#leaders">{L.nav.leaders}</a>
         <a href="#faq">{L.nav.faq}</a>
         <a className="dq-btn dq-btn--primary" href="#levels">
           {L.nav.open}
@@ -179,31 +178,10 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="dq-lp__section" id="leaders">
-            <div className="dq-wrap">
-              <div className="dq-lp__band">
-                <div>
-                  <Index n={4}>{L.sections.leaders}</Index>
-                  <h2 className="display-lg">
-                    {L.leadersTitle} <em>{L.leadersMark}</em> {L.leadersTail}
-                  </h2>
-                  <p>{L.leadersBody}</p>
-                </div>
-                <div className="dq-call" aria-hidden="true" inert>
-                  <p className="dq-call__text">{t.leader.yourTurn}</p>
-                  <div className="dq-call__row">
-                    <span className="dq-btn dq-btn--go dq-btn--lg">{t.leader.coming}</span>
-                    <span className="dq-call__secs">{demo.inside.seconds}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
           <section className="dq-lp__section dq-lp__section--split" id="faq">
             <div className="dq-wrap">
               <div className="dq-lp__head">
-                <Index n={5}>{L.sections.faq}</Index>
+                <Index n={4}>{L.sections.faq}</Index>
                 <h2 className="display-lg">{L.faqTitle}</h2>
               </div>
               <div className="dq-lp__faq">
