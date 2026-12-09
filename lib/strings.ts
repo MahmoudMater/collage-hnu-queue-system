@@ -272,18 +272,13 @@ export const t = {
       subjectSub: "Find your team and see who is inside now.",
     },
   },
-  footer: {
-    tagline: "See who is inside now and when it is your team’s turn, without waiting at the door.",
-    explore: "Explore",
-    top: "Back to top",
-  },
-  /** The people who made the site, as two pills in the footer of every page; each opens that person's own site. */
+  /** The people who made the site, in the second row of the footer; each name opens that person's own site. */
   credits: {
     label: "Designed and built by",
     opens: "opens their site in a new tab",
     people: [
-      { name: "Mohamed Ibrahim", initials: "MI", site: "mohamediibrahim.dev" },
-      { name: "Mahmoud Matter", initials: "MM", site: "mahmoudmatter.tech" },
+      { name: "Mohamed Ibrahim", site: "mohamediibrahim.dev" },
+      { name: "Mahmoud Matter", site: "mahmoudmatter.tech" },
     ],
   },
   theme: {

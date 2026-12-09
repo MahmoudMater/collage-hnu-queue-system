@@ -541,33 +541,16 @@
 /* the last word before the footer */
 .dq-lp__close { text-align: center; }
 .dq-lp__close .dq-lp__cta { justify-content: center; }
-/* the footer: what the site is, where to go next and who made it, as three columns over a base line; one column on a phone */
-.dq-footer { display: grid; gap: var(--space-8); padding: var(--space-8) 0 var(--space-6); border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); }
-.dq-footer__brand { display: grid; gap: var(--space-3); justify-items: start; align-content: start; }
-.dq-footer__brand p { max-width: 36ch; }
-.dq-footer__col { display: flex; flex-direction: column; align-items: flex-start; }
-/* a column's title: small capitals after a short yellow rule */
-.dq-footer__title { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-.dq-footer__title::before { content: ""; width: 16px; height: 2px; border-radius: 1px; background: var(--signal); box-shadow: 0 0 0 1px color-mix(in srgb, var(--edge) 35%, transparent); }
-.dq-footer nav a { color: var(--foreground); transition: color .12s ease; }
-.dq-footer nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.dq-footer__base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); font-size: 13px; }
-.dq-footer__base a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--foreground); font-weight: 600; }
-.dq-footer__base a svg { transition: transform .15s ease; }
-.dq-footer__base a:hover svg { transform: translateY(-2px); }
-@media (min-width: 720px) {
-  .dq-footer { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) auto; column-gap: var(--space-12); padding-top: var(--space-12); }
-  .dq-footer__base { grid-column: 1 / -1; }
-}
-/* who made the site: one pill per person; a pill opens that person's own site */
-.dq-credits { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); }
-@media (min-width: 720px) { .dq-credits { flex-direction: column; } }
-.dq-credit { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4) 0 6px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--card); color: var(--foreground); font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
-.dq-credit__mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: var(--signal); font-family: var(--font-display); font-size: 12px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; box-shadow: inset 0 0 0 1px var(--edge); transition: background .15s ease, color .15s ease, transform .2s cubic-bezier(.2, .8, .2, 1); }
-.dq-credit svg { margin-inline-start: auto; color: var(--muted); transition: transform .15s ease, color .15s ease; }
-.dq-credit:hover { border-color: var(--edge-hover); transform: translateY(-1px); }
-.dq-credit:hover .dq-credit__mark { background: var(--signal); color: var(--on-signal); box-shadow: none; transform: rotate(-8deg) scale(1.06); }
-.dq-credit:hover svg { color: var(--foreground); transform: translate(2px, -2px); }
+.dq-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) 0 var(--space-5); border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); }
+.dq-footer nav { display: flex; gap: var(--space-5); }
+/* who made the site: a second row under a hairline, the label at the start and the names at the end, like the row above */
+.dq-credits { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.dq-credits p { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.dq-credits ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.dq-credits a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--foreground); font-weight: 600; }
+.dq-credits a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dq-credits svg { color: var(--muted); transition: transform .15s ease; }
+.dq-credits a:hover svg { transform: translate(1px, -1px); }
 
 @media (min-width: 1024px) {
   .dq-lp__section--split > .dq-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-12); align-items: start; }
