@@ -158,7 +158,7 @@ export const t = {
     missed: "This team missed its slot. If you are at the room now, ask the TA for a new turn.",
     ask: "Ask for a new turn",
     sending: "Sending…",
-    pending: "Your request is with the TA. Stay near the room: the TA accepts it or rejects it.",
+    pending: "Request sent to the TA. Stay near the room. If nothing changes, talk to the TA at the room.",
     declined: "The TA rejected the request for a new turn. Talk to the TA at the room.",
   },
   leader: {
