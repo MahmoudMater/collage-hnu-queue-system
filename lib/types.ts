@@ -57,6 +57,8 @@ export interface SessionSnapshot {
     status: StatusWord;
     /** Minutes after its slot in which a team may still ask for a new turn; null when always. */
     lateCutoffMinutes: number | null;
+    /** Minutes before a team's expected turn at which its followers are reminded; 0 is off. An older API leaves it out. */
+    remindMinutes?: number;
     break: SessionBreak | null;
   };
   seq: number;

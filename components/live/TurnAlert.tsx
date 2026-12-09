@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { t } from "@/lib/strings";
+import { askToNotify, notifyState, readyToNotify, reminderDelayMs, showReminder, type NotifyState } from "@/lib/reminder";
+import { minutesOf, t } from "@/lib/strings";
 import type { LiveSnapshot } from "@/lib/types";
 
 const NEAR_POSITION = 3;
@@ -43,9 +44,15 @@ export function useFollowedTeam(sessionId: string) {
   return { team, set };
 }
 
-type Sound = { beep: (times: number) => void };
+/** The device's clock. Read through a function: the purity lint takes a direct read in an effect for one in render. */
+const clock = () => Date.now();
 
-/** A short beep made in the browser, so no sound file is needed. Must be created from a tap. */
+type Sound = { beep: (times: number) => void; chime: () => void };
+const SILENT: Sound = { beep: () => undefined, chime: () => undefined };
+/** G5, B5, D6, G6: a rising major chord, the notes of a small bell. */
+const CHIME_NOTES = [783.99, 987.77, 1174.66, 1567.98];
+
+/** A beep and a bell chime made in the browser, so no sound file is needed. Must be created from a tap. */
 function makeSound(): Sound | null {
   const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctx) return null;
@@ -67,6 +74,30 @@ function makeSound(): Sound | null {
         osc.stop(start + 0.3);
       }
     },
+    chime() {
+      void ctx.resume();
+      CHIME_NOTES.forEach((note, i) => {
+        const start = ctx.currentTime + i * 0.16;
+        // A bell is its note plus quieter overtones, struck at once and left to ring out.
+        [
+          [1, 0.3],
+          [2, 0.08],
+          [3, 0.03],
+        ].forEach(([multiple, level]) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = note * multiple;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(level, start + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.4);
+          osc.start(start);
+          osc.stop(start + 1.5);
+        });
+      });
+    },
   };
 }
 
@@ -74,7 +105,11 @@ function makeSound(): Sound | null {
  * The top of the Your turn card. Tells the student when the followed team is
  * close to its turn (once) and when it is being called (repeated until it
  * answers). Sound needs one tap first: browsers do not let a page make noise
- * on its own, so the sound switch starts off.
+ * on its own, so the sound switch starts off. Following a team by its number is
+ * such a tap: it turns the sound on and asks to allow notifications.
+ *
+ * It also reminds once, some minutes before the team's expected turn (the TA
+ * sets how many): a chime, a notice here, and a notification when allowed.
  */
 export function TurnAlert({
   board,
@@ -91,6 +126,11 @@ export function TurnAlert({
   const [draft, setDraft] = useState("");
   const [sound, setSound] = useState<Sound | null>(null);
   const [awake, setAwake] = useState(false);
+  const [permission, setPermission] = useState<NotifyState>("off");
+  /** The student switched the notification off here; the browser's permission stays as it is. */
+  const [muted, setMuted] = useState(false);
+  /** Minutes that were left when the reminder was given; null before it. */
+  const [reminded, setReminded] = useState<number | null>(null);
   const canVibrate = typeof navigator !== "undefined" && "vibrate" in navigator;
 
   const inLate = team === null ? undefined : board.queues.late.find((q) => q.number === team);
@@ -117,6 +157,59 @@ export function TurnAlert({
     if (state === "near") notify(2);
     if (state === "now") notify(3);
   }, [state, sound, notify]);
+
+  useEffect(() => {
+    // Read once from the browser after the page is shown; the server cannot know it.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPermission(notifyState());
+    readyToNotify();
+  }, []);
+
+  // The reminder reads these when it is due, and must not start over when one of them changes.
+  const atFire = useRef({ sound, notifies: false });
+  useEffect(() => {
+    atFire.current = { sound, notifies: permission === "on" && !muted };
+  });
+
+  const remindMinutes = board.session.remindMinutes ?? 15;
+  const sessionId = board.session.id;
+  // A late team has no expected time, and a team that is near or called is already told more.
+  const eta = state === "idle" && !inLate ? queued?.etaSeconds : undefined;
+  const boardAt = board.serverNow;
+  useEffect(() => {
+    const delay = team === null ? null : reminderDelayMs(eta, remindMinutes);
+    if (delay === null || eta === undefined) return;
+    // The time left is only true for the board it came with, so each new board starts the count again.
+    const armedAt = boardAt ? clock() : 0;
+    const key = `reminded:${sessionId}:${team}`;
+    let done = false;
+    const fire = () => {
+      if (done) return;
+      done = true;
+      try {
+        if (localStorage.getItem(key)) return;
+        localStorage.setItem(key, "1");
+      } catch {
+        /* storage is not available: a reload may remind again */
+      }
+      // Counted as the queue counts it, so the notice and the team's row say the same number.
+      const minutes = Math.max(1, minutesOf(Math.max(0, eta - (clock() - armedAt) / 1000)));
+      setReminded(minutes);
+      atFire.current.sound?.chime();
+      if ("vibrate" in navigator) navigator.vibrate([200, 100, 200]);
+      if (atFire.current.notifies) void showReminder(t.alert.remindTitle(team!), t.alert.remindNotice(minutes), key);
+    };
+    const timer = setTimeout(fire, delay);
+    // A phone that slept wakes with its timer frozen, so on waking the clock decides.
+    const onVisible = () => {
+      if (document.visibilityState === "visible" && clock() >= armedAt + delay) fire();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [team, eta, remindMinutes, sessionId, boardAt]);
 
   useEffect(() => {
     if (state !== "now" || !sound) return;
@@ -165,7 +258,15 @@ export function TurnAlert({
         onSubmit={(e) => {
           e.preventDefault();
           const number = Number(draft);
-          if (Number.isInteger(number) && number > 0) onFollow(number);
+          if (!Number.isInteger(number) || number <= 0) return;
+          // This tap is the one chance to start the sound and to ask for notifications without a second step.
+          if (!sound) {
+            const made = makeSound() ?? SILENT;
+            made.chime();
+            setSound(made);
+          }
+          if (remindMinutes > 0) void askToNotify().then(setPermission);
+          onFollow(number);
         }}
       >
         <div className="dq-turn__top">
@@ -217,6 +318,10 @@ export function TurnAlert({
           </p>
         ) : !queued && !isInside ? (
           <p className="dq-help">{t.alert.notHere}</p>
+        ) : reminded !== null && queued ? (
+          <p role="status" className="dq-notice dq-notice--ok font-semibold">
+            {t.alert.remindNotice(reminded)}
+          </p>
         ) : null}
       </div>
       <button
@@ -227,9 +332,9 @@ export function TurnAlert({
         onClick={() => {
           if (sound) return setSound(null);
           // Sound must start from a tap. With no sound support the banner and the tab title still change.
-          const made = makeSound();
-          made?.beep(1);
-          setSound(made ?? { beep: () => undefined });
+          const made = makeSound() ?? SILENT;
+          made.beep(1);
+          setSound(made);
         }}
       >
         <span>
@@ -240,6 +345,25 @@ export function TurnAlert({
         </span>
         <span className="dq-switch" aria-hidden="true" />
       </button>
+      {remindMinutes > 0 ? (
+        <button
+          type="button"
+          role="switch"
+          aria-checked={permission === "on" && !muted}
+          className="dq-toggle"
+          onClick={() => {
+            if (permission === "on") return setMuted(!muted);
+            setMuted(false);
+            void askToNotify().then(setPermission);
+          }}
+        >
+          <span>
+            <span className="dq-turn__name">{t.alert.remind(remindMinutes)}</span>
+            <span className="dq-help">{t.alert.remindHelp[permission === "on" && muted ? "off" : permission]}</span>
+          </span>
+          <span className="dq-switch" aria-hidden="true" />
+        </button>
+      ) : null}
       <button type="button" role="switch" aria-checked={awake} className="dq-toggle" onClick={() => setAwake(!awake)}>
         <span className="dq-turn__name">{t.alert.keepAwake}</span>
         <span className="dq-switch" aria-hidden="true" />
