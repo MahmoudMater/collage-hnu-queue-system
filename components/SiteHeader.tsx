@@ -39,7 +39,6 @@ export function SiteFooter() {
     <div className="dq-wrap">
       <footer className="dq-footer">
         <Logo />
-        <p className="dq-footer__about">{t.footer.about}</p>
         <nav>
           <Link href="/#levels">{t.landing.footLevels}</Link>
           <Link href="/#how">{t.landing.nav.how}</Link>
@@ -52,9 +51,6 @@ export function SiteFooter() {
               <li key={p.site}>
                 <a href={`https://${p.site}`} target="_blank" rel="noopener" aria-label={`${p.name}, ${t.credits.opens}`}>
                   {p.name}
-                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                    <path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
                 </a>
               </li>
             ))}

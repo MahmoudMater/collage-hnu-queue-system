@@ -272,9 +272,6 @@ export const t = {
       subjectSub: "Find your team and see who is inside now.",
     },
   },
-  footer: {
-    about: "See who is inside now and when it is your team’s turn.",
-  },
   /** The people who made the site, at the end of the footer; each name opens that person's own site. */
   credits: {
     label: "Built by",
