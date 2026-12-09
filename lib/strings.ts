@@ -272,6 +272,16 @@ export const t = {
       subjectSub: "Find your team and see who is inside now.",
     },
   },
+  /** The people who made the site, in one line at the foot of every page; each name opens their own site. */
+  credits: {
+    label: "Designed and built by",
+    opens: "opens their site in a new tab",
+    and: "and",
+    people: [
+      { name: "Mohamed Ibrahim", site: "mohamediibrahim.dev" },
+      { name: "Mahmoud Matter", site: "mahmoudmatter.tech" },
+    ],
+  },
   theme: {
     /** The name of the button in the header, for a screen reader and as a tooltip. */
     toggle: "Switch between light and dark",

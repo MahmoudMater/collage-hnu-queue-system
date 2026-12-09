@@ -174,16 +174,18 @@ export function TurnAlert({
         <p className="dq-turn__ask">{t.alert.title}</p>
         <p className="dq-help">{t.alert.help}</p>
         <div className="dq-follow">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M4 11V7.3a4 4 0 0 1 8 0V11l1.3 1.6H2.7L4 11ZM6.6 14.4h2.8" />
-          </svg>
-          <input
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            inputMode="numeric"
-            placeholder={t.alert.teamLabel}
-            aria-label={t.alert.teamLabel}
-          />
+          <label className="dq-follow__field">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 11V7.3a4 4 0 0 1 8 0V11l1.3 1.6H2.7L4 11ZM6.6 14.4h2.8" />
+            </svg>
+            <input
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              inputMode="numeric"
+              placeholder={t.alert.teamLabel}
+              aria-label={t.alert.teamLabel}
+            />
+          </label>
           <button type="submit" className="dq-btn dq-btn--primary">
             {t.alert.follow}
           </button>

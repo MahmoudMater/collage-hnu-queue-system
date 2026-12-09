@@ -440,12 +440,14 @@
 .dq-turn__ask { font-family: var(--font-display); font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
 /* one field: a bell, the team number as you type it (any number of digits), and the button inside its end.
    On a narrow card the button drops under the number and fills the row. */
-.dq-follow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); padding: 5px 5px 5px var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--background); }
-.dq-follow:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
-.dq-follow > svg { flex: none; width: 20px; height: 20px; color: var(--muted); }
-.dq .dq-follow input { flex: 999 1 140px; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: 0; background: none; font-family: var(--font-num); font-size: 24px; line-height: 28px; font-weight: 600; color: var(--foreground); font-variant-numeric: tabular-nums; }
+/* the field has its own edge and the button sits beside it, or under it at full width where the two do not fit */
+.dq-follow { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.dq-follow__field { flex: 999 1 190px; display: flex; align-items: center; gap: var(--space-3); min-width: 0; padding: 0 var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--background); cursor: text; }
+.dq-follow__field:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dq-follow__field > svg { flex: none; width: 20px; height: 20px; color: var(--muted); }
+.dq .dq-follow input { flex: 1; min-width: 0; min-height: 46px; padding: 0; border: 0; outline: 0; background: none; font-family: var(--font-num); font-size: 24px; line-height: 28px; font-weight: 600; color: var(--foreground); font-variant-numeric: tabular-nums; }
 .dq-follow input::placeholder { font-family: var(--font-sans); font-size: 16px; font-weight: 400; color: var(--muted); opacity: 1; }
-.dq-follow > .dq-btn { flex: 1 0 auto; }
+.dq-follow > .dq-btn { flex: 1 0 auto; min-height: 48px; }
 .dq-turn__urgent { order: -1; display: flex; flex-direction: column; gap: var(--space-2); }
 .dq-turn__foot { background: var(--sunken); }
 .dq-turn__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
@@ -541,6 +543,12 @@
 .dq-lp__close .dq-lp__cta { justify-content: center; }
 .dq-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); }
 .dq-footer nav { display: flex; gap: var(--space-5); }
+/* who made the site: one quiet line under the footer's links; each name opens that person's own site */
+.dq-credits { flex: 1 0 100%; padding-top: var(--space-4); border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; }
+.dq-credits a { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; color: var(--foreground); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.dq-credits a:hover { text-decoration-color: currentColor; }
+.dq-credits svg { color: var(--muted); transition: transform .15s ease; }
+.dq-credits a:hover svg { transform: translate(1px, -1px); }
 
 @media (min-width: 1024px) {
   .dq-lp__section--split > .dq-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-12); align-items: start; }

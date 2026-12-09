@@ -10,6 +10,7 @@ Every page follows the discussions in real time, and the page of a discussion th
 
 - **Lists update by themselves.** A subject's page and a level's page are drawn again in place when a discussion in them is confirmed, started, put on a break, ended or cancelled, with no reload.
 - **A waiting discussion updates by itself.** The page of a discussion that has not started turns into the live queue when the TA starts it, shows a table that was confirmed again, and says the page does not exist when the discussion is cancelled.
+- **Credits in the footer.** One line at the foot of every page names the two people who designed and built the site, Mohamed Ibrahim and Mahmoud Matter. Each name opens that person's own site in a new tab.
 - **`NEXT_PUBLIC_SOCKET_URL`.** The API's own live address. Set it in production so the board uses a real WebSocket.
 
 ### Changed
@@ -20,6 +21,7 @@ Every page follows the discussions in real time, and the page of a discussion th
 ### Fixed
 
 - **A missing or cancelled discussion** drew the header and the footer twice.
+- **The "Follow this team" box.** In a narrow column the button wrapped inside the field's own border, so the field looked like a card with a loose input in it. The field now has its own border and the button sits beside it, or under it at full width.
 
 ## 2026-11-26
 
