@@ -45,6 +45,8 @@ export interface PublicTeam {
   lane: "MAIN" | "LATE";
   status: string;
   leaderName?: string;
+  /** Only on a team that missed its slot, and only from an API that takes requests for a new turn. */
+  turnRequest?: "NONE" | "PENDING" | "DECLINED";
 }
 
 export interface SessionSnapshot {

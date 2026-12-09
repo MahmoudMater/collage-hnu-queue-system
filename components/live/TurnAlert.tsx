@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { askToNotify, notifyState, readyToNotify, reminderDelayMs, showReminder, type NotifyState } from "@/lib/reminder";
 import { minutesOf, t } from "@/lib/strings";
 import type { LiveSnapshot } from "@/lib/types";
+import { TurnRequest } from "./TurnRequest";
 
 const NEAR_POSITION = 3;
 const REPEAT_NOW_MS = 5000;
@@ -137,6 +138,8 @@ export function TurnAlert({
   const queued = inLate ?? (team === null ? undefined : board.queues.main.find((q) => q.number === team));
   const called = team !== null && board.inside?.number === team && board.inside.status === "ASKING";
   const isInside = team !== null && board.inside?.number === team;
+  // Missed its slot. An older API sends no `turnRequest`, and then there is nothing to offer.
+  const turnRequest = team === null ? undefined : board.teams.find((x) => x.number === team && x.status === "MISSED")?.turnRequest;
   const near = !!queued && queued.position <= NEAR_POSITION;
   const state: "now" | "near" | "idle" = called ? "now" : near ? "near" : "idle";
 
@@ -325,6 +328,8 @@ export function TurnAlert({
           <p role="status" className="dq-notice dq-notice--ok font-semibold">
             {inLate ? t.alert.nearLate(queued.position) : t.alert.near(queued.position)}
           </p>
+        ) : turnRequest && board.session.status === "RUNNING" ? (
+          <TurnRequest key={team} sessionId={sessionId} team={team} state={turnRequest} />
         ) : !queued && !isInside ? (
           <p className="dq-help">{t.alert.notHere}</p>
         ) : reminded !== null && queued ? (
