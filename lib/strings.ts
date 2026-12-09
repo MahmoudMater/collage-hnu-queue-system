@@ -62,6 +62,15 @@ export const t = {
     keepAwake: "Keep the screen on",
     noVibration: "Your phone does not vibrate from the browser, so there is sound only.",
     silentHint: "On silent you will not hear the sound, so watch the screen.",
+    remind: (minutes: number) => `Notify me ${minutes} ${minutes === 1 ? "minute" : "minutes"} before my turn`,
+    remindHelp: {
+      on: "A notification and a chime, also when you are in another tab. Keep this page open.",
+      off: "Allow notifications to get the reminder when you are in another tab.",
+      blocked: "Notifications are blocked for this site. Allow them in your browser’s settings.",
+      unsupported: "This browser cannot show notifications. On an iPhone, add the site to your home screen first. The reminder still shows on this page.",
+    },
+    remindNotice: (minutes: number) => `About ${minutes} ${minutes === 1 ? "minute" : "minutes"} until your turn. Head to the hall.`,
+    remindTitle: (team: number) => `Team ${team}: your turn is coming`,
   },
   latePolicy: {
     notice: (minutes: number) =>
