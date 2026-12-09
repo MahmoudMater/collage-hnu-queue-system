@@ -272,10 +272,11 @@ export const t = {
       subjectSub: "Find your team and see who is inside now.",
     },
   },
-  /** The people who made the site, in the second row of the footer; each name opens that person's own site. */
+  /** The people who made the site, in the last line of the footer; each name opens that person's own site. */
   credits: {
     label: "Designed and built by",
     opens: "opens their site in a new tab",
+    and: "and",
     people: [
       { name: "Mohamed Ibrahim", site: "mohamediibrahim.dev" },
       { name: "Mahmoud Matter", site: "mahmoudmatter.tech" },

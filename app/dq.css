@@ -541,12 +541,14 @@
 /* the last word before the footer */
 .dq-lp__close { text-align: center; }
 .dq-lp__close .dq-lp__cta { justify-content: center; }
-.dq-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) 0 var(--space-5); border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); }
-.dq-footer nav { display: flex; gap: var(--space-5); }
-/* who made the site: a second row under a hairline, the label at the start and the names at the end, like the row above */
-.dq-credits { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--line); }
-.dq-credits p { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-.dq-credits ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+/* the footer is one centred column: the logo, the links, a short yellow rule, and who made the site */
+.dq-footer { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-12) 0 var(--space-8); border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); text-align: center; }
+.dq-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-6); }
+.dq-footer nav a { transition: color .12s ease; }
+.dq-footer nav a:hover { color: var(--foreground); }
+.dq-credits { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .4em; margin-top: var(--space-3); font-size: 13px; }
+/* the rule sits on its own line above the sentence */
+.dq-credits::before { content: ""; flex: 0 0 100%; width: 100%; height: 2px; margin-bottom: var(--space-3); background: linear-gradient(var(--signal), var(--signal)) center / 32px 2px no-repeat; }
 .dq-credits a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--foreground); font-weight: 600; }
 .dq-credits a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .dq-credits svg { color: var(--muted); transition: transform .15s ease; }
