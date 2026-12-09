@@ -24,6 +24,10 @@ Every page follows the discussions in real time, and the page of a discussion th
 - **A missing or cancelled discussion** drew the header and the footer twice.
 - **The "Follow this team" box.** In a narrow column the button wrapped inside the field's own border, so the field looked like a card with a loose input in it. The field now has its own border and the button sits beside it, or under it at full width.
 
+### Removed
+
+- **The sign-in prompt on a discussion's page.** The line "Are you a team leader? Sign in to answer the call from here." and its "Sign in with Google" button are gone from the Your turn card. A leader who is already signed in still sees the team code field and the "I am coming" button.
+
 ## 2026-11-26
 
 A full redesign of the site: a black and yellow look, a landing page, new layouts for every screen, and motion.
