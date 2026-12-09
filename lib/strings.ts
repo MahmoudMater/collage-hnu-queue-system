@@ -154,6 +154,13 @@ export const t = {
     connecting: "Connecting…",
     live: "Live",
   },
+  turnRequest: {
+    missed: "This team missed its slot. If you are at the room now, ask the TA for a new turn.",
+    ask: "Ask for a new turn",
+    sending: "Sending…",
+    pending: "Your request is with the TA. Stay near the room: the TA accepts it or rejects it.",
+    declined: "The TA rejected the request for a new turn. Talk to the TA at the room.",
+  },
   leader: {
     working: "…",
     codeTitle: "Bind your team",
@@ -165,8 +172,6 @@ export const t = {
     yourTurn: "Your turn! If you are at the door, press I am coming.",
     coming: "I am coming",
     comingDone: "Good, the TA is waiting for you. Go in now.",
-    missed: "You missed your slot. If you still want a discussion, ask for a new turn.",
-    askAgain: "Ask for a new turn",
     queued: "You are in the late queue now. You will be called when there is a free slot.",
     notInSession: "Your team is not in this discussion.",
     notEligible: "This account is not an approved student. Finish your registration on the main site first.",
@@ -209,14 +214,14 @@ export const t = {
       live: { title: "Live, without refreshing", body: "The team inside, the main queue and the late queue update on their own. Your team carries a You tag." },
       pace: { title: "An honest wait", body: "See how far the TA is from the schedule, and when a break ends." },
       sound: { title: "A sound when you are near", body: "Two teams or fewer ahead of you, then again when you are called." },
-      late: { title: "Missed your slot?", body: "Ask for a new turn and wait in the late queue." },
+      late: { title: "Missed your slot?", body: "Ask for a new turn. The TA accepts or rejects it." },
       sheet: { title: "The sheet, one tap away", body: "Every open discussion carries its sheet as a PDF." },
     },
     faqTitle: "Before you ask",
     faq: [
       { q: "Do I need to sign in?", a: "No. Anyone can watch a queue and follow a team by its number." },
       { q: "Will I hear the alert on silent?", a: "No. On silent you will not hear the sound, so watch the screen. Keep the page open, and turn on “Keep the screen on” if you like." },
-      { q: "What if my team is late?", a: "A team that misses its slot can ask for a new turn and wait in the late queue. If the TA has set a limit, a team later than that cannot ask; only the TA can bring it back." },
+      { q: "What if my team is late?", a: "Follow your team on the live queue. If it misses its slot, press Ask for a new turn: the TA accepts the request, and the team waits in the late queue, or rejects it. If the TA has set a limit, a team later than that cannot ask; only the TA can bring it back." },
     ],
     footLevels: "Levels",
     /** The picture of a live discussion on the landing page. Invented names, never real students. */
@@ -364,6 +369,7 @@ export function formatDate(date: string): string {
 export const errorText: Record<string, string> = {
   FORBIDDEN: "You are not allowed to do this.",
   LATE_REQUESTS_CLOSED: "You are past the allowed time, so you cannot ask for a new turn. Talk to the TA if you have an excuse.",
+  TURN_REQUEST_DECLINED: "The TA rejected the request for a new turn. Talk to the TA at the room.",
   CLAIM_CODE_INVALID: "This code does not match any team.",
   TEAM_ALREADY_BOUND: "This team is bound to another account. If that is wrong, ask the TA to unbind it.",
   ALREADY_LEADING: "Your account already leads another team in this subject.",

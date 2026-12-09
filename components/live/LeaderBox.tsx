@@ -12,7 +12,7 @@ import type { MyTeam } from "@/lib/use-my-team";
 
 /**
  * The team leader's part of the Your turn card: what needs action now (the
- * call, a missed slot), which the card lifts to its top, and the account at
+ * call; a missed slot is asked about above it, for any followed team), which the card lifts to its top, and the account at
  * its foot (bind a team with its code, sign out). Nothing when signed out.
  */
 export function LeaderBox({
@@ -55,10 +55,9 @@ export function LeaderBox({
   // Signed out, the card offers nothing here: the sign-in prompt was removed (2026-12-09).
   if (me.state.status === "loading" || me.state.status === "anonymous") return null;
 
-  const missed = mine?.status === "MISSED";
   return (
     <>
-      {asked || comingNow || missed || waitingLate || message ? (
+      {asked || comingNow || waitingLate || message ? (
         <div className="dq-turn__urgent">
           {asked ? (
             <div className="dq-call">
@@ -77,19 +76,6 @@ export function LeaderBox({
             </div>
           ) : null}
           {comingNow ? <p className="dq-notice dq-notice--ok">{L.comingDone}</p> : null}
-          {missed ? (
-            <div className="dq-notice dq-notice--info">
-              <p>{L.missed}</p>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void run(() => studentPost(`/api/v1/discussions/leader/sessions/${sessionId}/re-request`))}
-                className="dq-btn dq-btn--primary mt-2"
-              >
-                {L.askAgain}
-              </button>
-            </div>
-          ) : null}
           {waitingLate ? <p className="dq-notice">{L.queued}</p> : null}
           {message ? (
             <p role="alert" className="dq-notice">
