@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { startStudentSignIn, studentSignOut } from "@/lib/auth";
+import { studentSignOut } from "@/lib/auth";
 import { describeError } from "@/lib/describe-error";
 import { leaderText as L } from "@/lib/strings";
 import { studentPost } from "@/lib/student-client";
@@ -13,7 +13,7 @@ import type { MyTeam } from "@/lib/use-my-team";
 /**
  * The team leader's part of the Your turn card: what needs action now (the
  * call, a missed slot), which the card lifts to its top, and the account at
- * its foot (sign in, bind a team with its code, sign out).
+ * its foot (bind a team with its code, sign out). Nothing when signed out.
  */
 export function LeaderBox({
   sessionId,
@@ -52,20 +52,8 @@ export function LeaderBox({
     }
   }
 
-  if (me.state.status === "loading") return null;
-  if (me.state.status === "anonymous")
-    return (
-      <div className="dq-turn__foot dq-turn__row">
-        <span>{L.signInPrompt}</span>
-        <button
-          type="button"
-          onClick={() => void startStudentSignIn(`/sessions/${sessionId}`)}
-          className="dq-btn dq-btn--quiet"
-        >
-          {L.signIn}
-        </button>
-      </div>
-    );
+  // Signed out, the card offers nothing here: the sign-in prompt was removed (2026-12-09).
+  if (me.state.status === "loading" || me.state.status === "anonymous") return null;
 
   const missed = mine?.status === "MISSED";
   return (

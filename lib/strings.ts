@@ -155,8 +155,6 @@ export const t = {
     live: "Live",
   },
   leader: {
-    signInPrompt: "Are you a team leader? Sign in to answer the call from here.",
-    signIn: "Sign in with Google",
     working: "…",
     codeTitle: "Bind your team",
     codeHelp: "Type your team code (it is on the discussion sheet).",
