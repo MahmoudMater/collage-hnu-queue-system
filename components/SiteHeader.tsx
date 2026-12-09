@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ViewTransition, type ReactNode } from "react";
+import { Fragment, ViewTransition, type ReactNode } from "react";
 import { t } from "@/lib/strings";
 import { Logo } from "./Logo";
 import { back } from "./PageTransition";
@@ -44,27 +44,20 @@ export function SiteFooter() {
           <Link href="/#how">{t.landing.nav.how}</Link>
           <Link href="/#faq">{t.landing.nav.faq}</Link>
         </nav>
-        <div className="dq-credits">
-          <p className="dq-credits__label">{t.credits.label}</p>
-          <ul className="dq-credits__list">
-            {t.credits.people.map((p) => (
-              <li key={p.site}>
-                <a className="dq-credit" href={`https://${p.site}`} target="_blank" rel="noopener" aria-label={`${p.name}, ${t.credits.opens}`}>
-                  <span className="dq-credit__mark" aria-hidden="true">
-                    {p.initials}
-                  </span>
-                  <span className="dq-credit__who">
-                    <b>{p.name}</b>
-                    <span>{p.site}</span>
-                  </span>
-                  <svg className="dq-credit__go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                    <path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p className="dq-credits">
+          {t.credits.label}{" "}
+          {t.credits.people.map((p, i) => (
+            <Fragment key={p.site}>
+              {i > 0 ? ` ${t.credits.and} ` : null}
+              <a href={`https://${p.site}`} target="_blank" rel="noopener" aria-label={`${p.name}, ${t.credits.opens}`}>
+                {p.name}
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                  <path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            </Fragment>
+          ))}
+        </p>
       </footer>
     </div>
   );
