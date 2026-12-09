@@ -27,6 +27,7 @@ Every page follows the discussions in real time, and the page of a discussion th
 ### Removed
 
 - **The sign-in prompt on a discussion's page.** The line "Are you a team leader? Sign in to answer the call from here." and its "Sign in with Google" button are gone from the Your turn card. A leader who is already signed in still sees the team code field and the "I am coming" button.
+- **The leader sign-in text on the home page.** The "Team leaders" section and its link in the header, the sentence "Only team leaders sign in", the Google part of "Do I need to sign in?" and the question "Where is my team code?" are gone, since the board no longer offers a sign-in.
 
 ## 2026-11-26
 
