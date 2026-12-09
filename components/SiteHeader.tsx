@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ViewTransition, type ReactNode } from "react";
+import { Fragment, ViewTransition, type ReactNode } from "react";
 import { t } from "@/lib/strings";
 import { Logo } from "./Logo";
 import { back } from "./PageTransition";
@@ -33,7 +33,7 @@ export function SiteHeader({ children }: { children?: ReactNode }) {
   );
 }
 
-/** The foot of every page: the logo and the three places a student may want next. */
+/** The foot of every page: the logo, the three places a student may want next, and who made the site. */
 export function SiteFooter() {
   return (
     <div className="dq-wrap">
@@ -44,6 +44,20 @@ export function SiteFooter() {
           <Link href="/#how">{t.landing.nav.how}</Link>
           <Link href="/#faq">{t.landing.nav.faq}</Link>
         </nav>
+        <p className="dq-credits">
+          {t.credits.label}{" "}
+          {t.credits.people.map((p, i) => (
+            <Fragment key={p.site}>
+              {i > 0 ? ` ${t.credits.and} ` : null}
+              <a href={`https://${p.site}`} target="_blank" rel="noopener" aria-label={`${p.name}, ${t.credits.opens}`}>
+                {p.name}
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                  <path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            </Fragment>
+          ))}
+        </p>
       </footer>
     </div>
   );

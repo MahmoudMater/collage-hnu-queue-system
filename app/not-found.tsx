@@ -1,21 +1,13 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
-import { StateMessage } from "@/components/StateMessage";
-import { t } from "@/lib/strings";
+import NotFoundMessage, { metadata } from "./(app)/not-found";
 
-export const metadata: Metadata = { title: t.state.notFoundTitle, robots: { index: false, follow: false } };
+export { metadata };
 
+/** An address no page answers. Pages inside the app's own layout use the message without the shell. */
 export default function NotFound() {
   return (
     <AppShell>
-      <main>
-        <StateMessage code="404" title={t.state.notFoundTitle} body={t.state.notFoundBody}>
-          <Link href="/" className="dq-link text-sm">
-            {t.state.goHome}
-          </Link>
-        </StateMessage>
-      </main>
+      <NotFoundMessage />
     </AppShell>
   );
 }

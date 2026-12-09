@@ -6,9 +6,10 @@ import { Arriving, Leaving, PageTransition } from "@/components/PageTransition";
 import { StateMessage } from "@/components/StateMessage";
 import { StatusBadge } from "@/components/StatusBadge";
 import { LiveBoard } from "@/components/live/LiveBoard";
+import { LiveRefresh } from "@/components/live/LiveRefresh";
 import { apiGet, orNull } from "@/lib/api";
 import { pageMeta } from "@/lib/seo";
-import { dateParts, formatDate, formatTime, t } from "@/lib/strings";
+import { dateParts, daysUntil, formatDate, formatTime, t, teamsWord } from "@/lib/strings";
 import type { LiveSnapshot } from "@/lib/types";
 
 type Props = { params: Promise<{ sessionId: string }>; searchParams: Promise<{ team?: string }> };
@@ -61,6 +62,17 @@ async function SessionContent({ params, searchParams }: Props) {
   const notStarted = session.status === "NOT_STARTED";
   const lateLimit = session.status !== "ENDED" ? session.lateCutoffMinutes : null;
   const date = dateParts(session.date);
+  // How far away the day is, in words; a date that has passed is waiting for the TA.
+  const days = daysUntil(session.date);
+  const when =
+    days === 0
+      ? t.session.startsToday
+      : days === 1
+        ? t.session.startsTomorrow
+        : days > 1
+          ? t.session.startsIn(days)
+          : t.session.notStartedYet;
+  const mine = teams.find((team) => team.number === myTeam);
   return (
     <>
       <BackLink href={`/subjects/${session.subject.id}`} kind={t.session.back}>
@@ -78,33 +90,44 @@ async function SessionContent({ params, searchParams }: Props) {
         <div className="dq-stack dq-stack--md mt-5">
           {notStarted ? (
             <div className="dq-live__hero">
-              <section className="dq-inside">
-                <div className="dq-inside__top">
-                  <span className="dq-inside__label">{t.session.starts}</span>
-                </div>
-                <div className="dq-inside__body">
+              <section className="dq-wait" aria-label={when}>
+                <div className="dq-wait__main">
+                  <span className="dq-wait__date" aria-label={formatDate(session.date)}>
+                    <span>{date.weekday}</span>
+                    <b>{date.day}</b>
+                    <span>{date.month}</span>
+                  </span>
                   <div>
-                    <p className="dq-inside__team">
-                      {date.weekday} {date.day} {date.month}
+                    <p className="dq-wait__when">{when}</p>
+                    <p className="dq-wait__title">
+                      {teams.length > 0 ? t.session.firstTeamAt(formatTime(teams[0].time)) : t.session.noSchedule}
                     </p>
-                    <p className="dq-inside__name">{t.session.readOnly}</p>
+                    <p className="dq-wait__note">{t.session.goesLive}</p>
                   </div>
                 </div>
                 {teams.length > 0 ? (
-                  <div className="dq-inside__stats">
-                    <span className="dq-inside__stat">
-                      <b>{teams.length}</b>
-                      {t.session.teams}
-                    </span>
-                    <span className="dq-inside__stat dq-inside__stat--text">
-                      <b>{formatTime(teams[0].time)}</b>
-                      {t.session.firstSlot}
-                    </span>
-                    <span className="dq-inside__stat dq-inside__stat--text">
-                      <b>{formatTime(teams[teams.length - 1].time)}</b>
-                      {t.session.lastSlot}
-                    </span>
-                  </div>
+                  <dl className="dq-wait__facts">
+                    <div className="dq-wait__fact">
+                      <dt>{teamsWord(teams.length)}</dt>
+                      <dd>{teams.length}</dd>
+                    </div>
+                    <div className="dq-wait__fact">
+                      <dt>{t.session.firstSlot}</dt>
+                      <dd>{formatTime(teams[0].time)}</dd>
+                    </div>
+                    <div className="dq-wait__fact">
+                      <dt>{t.session.lastSlot}</dt>
+                      <dd>{formatTime(teams[teams.length - 1].time)}</dd>
+                    </div>
+                    {mine ? (
+                      <div className="dq-wait__fact dq-wait__fact--you">
+                        <dt>{t.session.yourTeam}</dt>
+                        <dd>
+                          {t.session.team} {mine.number} · {formatTime(mine.time)}
+                        </dd>
+                      </div>
+                    ) : null}
+                  </dl>
                 ) : null}
               </section>
             </div>
@@ -119,23 +142,33 @@ async function SessionContent({ params, searchParams }: Props) {
         </div>
       ) : null}
 
-      {notStarted ? <h2 className="dq-section-title dq-overline mt-6">{t.session.scheduleTitle}</h2> : null}
+      {/* Before it starts the page is plain HTML; this renders it again when the TA changes or starts it. */}
+      {notStarted ? <LiveRefresh sessionId={session.id} /> : null}
+      {notStarted && teams.length > 0 ? (
+        <h2 className="dq-section-title dq-overline mt-6">
+          {t.session.scheduleTitle} · {teams.length} {teamsWord(teams.length)}, {t.session.inSlotOrder}
+        </h2>
+      ) : null}
       {!notStarted ? null : teams.length === 0 ? (
-        <StateMessage empty title={t.session.noTeams} body="" />
+        <div className="mt-5">
+          <StateMessage empty title={t.session.noTeams} body="" />
+        </div>
       ) : (
         <ol className="dq-slots">
           {teams.map((team) => (
             <li key={`${team.lane}-${team.number}`} className={team.number === myTeam ? "dq-slot dq-slot--you" : "dq-slot"}>
               <span className="dq-slot__time">{formatTime(team.time)}</span>
-              <span className="dq-slot__team">
-                {t.session.team} {team.number}
-                {team.number === myTeam ? <span className="dq-you">{t.live.you}</span> : null}
-              </span>
-              {team.leaderName ? (
-                <span className="dq-slot__name" dir="auto">
-                  {team.leaderName}
+              <span className="dq-slot__who">
+                <span className="dq-slot__team">
+                  {t.session.team} {team.number}
+                  {team.number === myTeam ? <span className="dq-you">{t.live.you}</span> : null}
                 </span>
-              ) : null}
+                {team.leaderName ? (
+                  <span className="dq-slot__name" dir="auto">
+                    {team.leaderName}
+                  </span>
+                ) : null}
+              </span>
             </li>
           ))}
         </ol>

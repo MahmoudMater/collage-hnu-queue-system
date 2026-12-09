@@ -235,13 +235,17 @@
 }
 
 /* the schedule of a discussion that has not started: one tile per slot, the time first, read left to right */
-.dq-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: var(--space-2); }
-.dq-slot { display: flex; flex-direction: column; gap: var(--space-2); min-height: 92px; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card); }
-.dq-slot__time { font-family: var(--font-num); font-size: 20px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.dq-slot__team { display: flex; align-items: center; gap: var(--space-2); margin-top: auto; font-size: 14px; line-height: 20px; font-weight: 600; }
-.dq-slot__name { font-size: 12px; line-height: 16px; color: var(--muted); overflow-wrap: break-word; }
+/* the schedule of a discussion that has not started: one row per slot, numbered in slot order */
+.dq-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--space-2); counter-reset: slot; }
+.dq-slot { counter-increment: slot; display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; column-gap: var(--space-3); min-height: 60px; padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card); }
+.dq-slot::before { content: counter(slot, decimal-leading-zero); min-width: 2ch; font-family: var(--font-num); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dq-slot__time { min-width: 8.5ch; padding-inline-end: var(--space-3); border-inline-end: 1px solid var(--line); font-family: var(--font-num); font-size: 16px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dq-slot__who { min-width: 0; }
+.dq-slot__team { display: flex; align-items: center; gap: var(--space-2); font-size: 14px; line-height: 20px; font-weight: 600; }
+.dq-slot__name { display: block; overflow: hidden; font-size: 12px; line-height: 16px; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
 .dq-slot--you { border-color: var(--accent); background: var(--accent-soft); }
-.dq-slot--you .dq-slot__name { color: var(--foreground); }
+.dq-slot--you .dq-slot__time { border-color: color-mix(in srgb, currentColor 25%, transparent); }
+.dq-slot--you :is(.dq-slot__name, &::before) { color: var(--foreground); }
 /* a short list of team numbers (not discussed): the same tiles */
 .dq-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .dq-chips li { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--idle-soft); color: var(--idle); font-family: var(--font-num); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -267,6 +271,37 @@
 .dq-state__ghost i:nth-child(3) { opacity: .3; }
 .dq-skel { height: 72px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); animation: dq-skel 2s ease-in-out infinite; }
 @keyframes dq-skel { 50% { opacity: .55; } }
+
+/* ── A discussion that has not started ──────────────────────────────────────── */
+/* a brand block like the banner of a running one: the day as a calendar tile, when the first team goes in, and the facts as a strip under it */
+.dq-wait { overflow: hidden; border: 1px solid var(--edge); border-radius: var(--radius-lg); background: var(--brand); color: var(--on-brand); }
+.dq-wait__main { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); }
+.dq-wait__date { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 72px; height: 80px; border-radius: var(--radius-md); background: var(--signal); color: var(--on-signal); font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.dq-wait__date b { font-family: var(--font-display); font-size: 34px; line-height: 36px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.dq-wait__when { display: flex; align-items: center; gap: var(--space-2); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--signal); }
+.dq-wait__when::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: dq-pulse 1.8s ease-in-out infinite; }
+.dq-wait__title { margin-top: var(--space-1); font-family: var(--font-display); font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.dq-wait__note { max-width: 52ch; margin-top: var(--space-1); font-size: 14px; line-height: 20px; color: color-mix(in srgb, currentColor 72%, transparent); }
+.dq-wait__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+/* the figure reads first and its name under it */
+.dq-wait__fact { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; min-width: 0; padding: var(--space-3) var(--space-4); }
+.dq-wait__fact + .dq-wait__fact { border-inline-start: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.dq-wait__fact dt { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, currentColor 65%, transparent); }
+.dq-wait__fact dd { font-family: var(--font-num); font-size: 16px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* the visitor's own team, when the link from the team search carried it: the one yellow cell */
+.dq-wait__fact.dq-wait__fact--you { grid-column: 1 / -1; flex-direction: row-reverse; align-items: center; justify-content: space-between; border-inline-start: 0; background: var(--signal); color: var(--on-signal); }
+@container (min-width: 700px) {
+  .dq-wait__main { gap: var(--space-6); padding: var(--space-6) var(--space-8); }
+  .dq-wait__date { width: 104px; height: 116px; font-size: 14px; line-height: 18px; }
+  .dq-wait__date b { font-size: 56px; line-height: 58px; }
+  .dq-wait__title { margin-top: var(--space-2); font-size: 44px; line-height: 48px; font-weight: 800; letter-spacing: -0.03em; }
+  .dq-wait__note { margin-top: var(--space-2); font-size: 16px; line-height: 24px; }
+  .dq-wait__facts { display: flex; }
+  .dq-wait__fact { flex: 1; padding: var(--space-4) var(--space-8); }
+  .dq-wait__fact dt { font-size: 12px; }
+  .dq-wait__fact dd { font-size: 26px; line-height: 32px; }
+  .dq-wait__fact.dq-wait__fact--you { flex: 1.5; flex-direction: column-reverse; align-items: stretch; justify-content: flex-end; }
+}
 
 /* ── Live board ─────────────────────────────────────────────────────────────── */
 .dq-inside { padding: var(--space-4); border: 1px solid var(--brand); border-radius: var(--radius-lg); background: var(--brand); color: var(--on-brand); }
@@ -405,12 +440,14 @@
 .dq-turn__ask { font-family: var(--font-display); font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
 /* one field: a bell, the team number as you type it (any number of digits), and the button inside its end.
    On a narrow card the button drops under the number and fills the row. */
-.dq-follow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); padding: 5px 5px 5px var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--background); }
-.dq-follow:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
-.dq-follow > svg { flex: none; width: 20px; height: 20px; color: var(--muted); }
-.dq .dq-follow input { flex: 999 1 140px; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: 0; background: none; font-family: var(--font-num); font-size: 24px; line-height: 28px; font-weight: 600; color: var(--foreground); font-variant-numeric: tabular-nums; }
+/* the field has its own edge and the button sits beside it, or under it at full width where the two do not fit */
+.dq-follow { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.dq-follow__field { flex: 999 1 190px; display: flex; align-items: center; gap: var(--space-3); min-width: 0; padding: 0 var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--background); cursor: text; }
+.dq-follow__field:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dq-follow__field > svg { flex: none; width: 20px; height: 20px; color: var(--muted); }
+.dq .dq-follow input { flex: 1; min-width: 0; min-height: 46px; padding: 0; border: 0; outline: 0; background: none; font-family: var(--font-num); font-size: 24px; line-height: 28px; font-weight: 600; color: var(--foreground); font-variant-numeric: tabular-nums; }
 .dq-follow input::placeholder { font-family: var(--font-sans); font-size: 16px; font-weight: 400; color: var(--muted); opacity: 1; }
-.dq-follow > .dq-btn { flex: 1 0 auto; }
+.dq-follow > .dq-btn { flex: 1 0 auto; min-height: 48px; }
 .dq-turn__urgent { order: -1; display: flex; flex-direction: column; gap: var(--space-2); }
 .dq-turn__foot { background: var(--sunken); }
 .dq-turn__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
@@ -506,6 +543,12 @@
 .dq-lp__close .dq-lp__cta { justify-content: center; }
 .dq-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); }
 .dq-footer nav { display: flex; gap: var(--space-5); }
+/* who made the site: one quiet line under the footer's links; each name opens that person's own site */
+.dq-credits { flex: 1 0 100%; padding-top: var(--space-4); border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; }
+.dq-credits a { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; color: var(--foreground); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.dq-credits a:hover { text-decoration-color: currentColor; }
+.dq-credits svg { color: var(--muted); transition: transform .15s ease; }
+.dq-credits a:hover svg { transform: translate(1px, -1px); }
 
 @media (min-width: 1024px) {
   .dq-lp__section--split > .dq-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-12); align-items: start; }
