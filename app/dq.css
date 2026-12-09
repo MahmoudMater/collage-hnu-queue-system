@@ -543,12 +543,18 @@
 .dq-lp__close .dq-lp__cta { justify-content: center; }
 .dq-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); }
 .dq-footer nav { display: flex; gap: var(--space-5); }
-/* who made the site: one quiet line under the footer's links; each name opens that person's own site */
-.dq-credits { flex: 1 0 100%; padding-top: var(--space-4); border-top: 1px solid var(--line); font-size: 13px; line-height: 20px; }
-.dq-credits a { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; color: var(--foreground); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
-.dq-credits a:hover { text-decoration-color: currentColor; }
-.dq-credits svg { color: var(--muted); transition: transform .15s ease; }
-.dq-credits a:hover svg { transform: translate(1px, -1px); }
+/* who made the site: a small label and one pill per person under the footer's links; a pill opens that person's own site */
+.dq-credits { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+.dq-credits__label { display: flex; align-items: center; gap: var(--space-3); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+/* a short yellow rule before the label, the same mark the section titles of the landing page carry */
+.dq-credits__label::before { content: ""; width: 20px; height: 2px; border-radius: 1px; background: var(--signal); box-shadow: 0 0 0 1px color-mix(in srgb, var(--edge) 35%, transparent); }
+.dq-credits__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.dq-credit { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4) 0 6px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--card); color: var(--foreground); font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.dq-credit__mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: var(--signal); font-family: var(--font-display); font-size: 12px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; box-shadow: inset 0 0 0 1px var(--edge); transition: background .15s ease, color .15s ease, transform .2s cubic-bezier(.2, .8, .2, 1); }
+.dq-credit svg { color: var(--muted); transition: transform .15s ease, color .15s ease; }
+.dq-credit:hover { border-color: var(--edge-hover); transform: translateY(-1px); }
+.dq-credit:hover .dq-credit__mark { background: var(--signal); color: var(--on-signal); box-shadow: none; transform: rotate(-8deg) scale(1.06); }
+.dq-credit:hover svg { color: var(--foreground); transform: translate(2px, -2px); }
 
 @media (min-width: 1024px) {
   .dq-lp__section--split > .dq-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-12); align-items: start; }
