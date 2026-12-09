@@ -440,12 +440,14 @@
 .dq-turn__ask { font-family: var(--font-display); font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
 /* one field: a bell, the team number as you type it (any number of digits), and the button inside its end.
    On a narrow card the button drops under the number and fills the row. */
-.dq-follow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-2); padding: 5px 5px 5px var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--background); }
-.dq-follow:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
-.dq-follow > svg { flex: none; width: 20px; height: 20px; color: var(--muted); }
-.dq .dq-follow input { flex: 999 1 140px; min-width: 0; min-height: 44px; padding: 0; border: 0; outline: 0; background: none; font-family: var(--font-num); font-size: 24px; line-height: 28px; font-weight: 600; color: var(--foreground); font-variant-numeric: tabular-nums; }
+/* the field has its own edge and the button sits beside it, or under it at full width where the two do not fit */
+.dq-follow { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.dq-follow__field { flex: 999 1 190px; display: flex; align-items: center; gap: var(--space-3); min-width: 0; padding: 0 var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--background); cursor: text; }
+.dq-follow__field:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dq-follow__field > svg { flex: none; width: 20px; height: 20px; color: var(--muted); }
+.dq .dq-follow input { flex: 1; min-width: 0; min-height: 46px; padding: 0; border: 0; outline: 0; background: none; font-family: var(--font-num); font-size: 24px; line-height: 28px; font-weight: 600; color: var(--foreground); font-variant-numeric: tabular-nums; }
 .dq-follow input::placeholder { font-family: var(--font-sans); font-size: 16px; font-weight: 400; color: var(--muted); opacity: 1; }
-.dq-follow > .dq-btn { flex: 1 0 auto; }
+.dq-follow > .dq-btn { flex: 1 0 auto; min-height: 48px; }
 .dq-turn__urgent { order: -1; display: flex; flex-direction: column; gap: var(--space-2); }
 .dq-turn__foot { background: var(--sunken); }
 .dq-turn__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }

@@ -21,6 +21,7 @@ Every page follows the discussions in real time, and the page of a discussion th
 ### Fixed
 
 - **A missing or cancelled discussion** drew the header and the footer twice.
+- **The "Follow this team" box.** In a narrow column the button wrapped inside the field's own border, so the field looked like a card with a loose input in it. The field now has its own border and the button sits beside it, or under it at full width.
 
 ## 2026-11-26
 
