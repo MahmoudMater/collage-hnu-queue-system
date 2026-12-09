@@ -173,14 +173,15 @@ export function TurnAlert({
 
   const remindMinutes = board.session.remindMinutes ?? 15;
   const sessionId = board.session.id;
-  // A late team has no expected time, and a team that is near or called is already told more.
-  const eta = state === "idle" && !inLate ? queued?.etaSeconds : undefined;
-  const boardAt = board.serverNow;
+  // A late team has no expected time, and a called team is no longer in the queue. A team that is
+  // near is still reminded: with long discussions the TA's minutes begin when it is second or third.
+  const eta = inLate ? undefined : queued?.etaSeconds;
   useEffect(() => {
     const delay = team === null ? null : reminderDelayMs(eta, remindMinutes);
     if (delay === null || eta === undefined) return;
-    // The time left is only true for the board it came with, so each new board starts the count again.
-    const armedAt = boardAt ? clock() : 0;
+    // The expected time only changes when the queue moves, so the count runs from the first board
+    // that carried this value and is not started again by a board that repeats it.
+    const armedAt = clock();
     const key = `reminded:${sessionId}:${team}`;
     let done = false;
     const fire = () => {
@@ -209,7 +210,7 @@ export function TurnAlert({
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [team, eta, remindMinutes, sessionId, boardAt]);
+  }, [team, eta, remindMinutes, sessionId]);
 
   useEffect(() => {
     if (state !== "now" || !sound) return;
@@ -300,7 +301,15 @@ export function TurnAlert({
         <div className="dq-turn__top">
           <span className="dq-turn__label">{t.alert.yourTurn}</span>
           {fixed ? null : (
-            <button type="button" className="dq-btn dq-btn--quiet" onClick={() => onFollow(null)}>
+            <button
+              type="button"
+              className="dq-btn dq-btn--quiet"
+              onClick={() => {
+                // The notice belongs to the team that was followed, not to the next one.
+                setReminded(null);
+                onFollow(null);
+              }}
+            >
               {t.alert.stop}
             </button>
           )}
