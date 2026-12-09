@@ -546,10 +546,10 @@
 .dq-footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
 .dq-footer nav a { transition: color .12s ease; }
 .dq-footer nav a:hover { color: var(--foreground); }
-/* the credits read as one sentence, so they wrap like text and a name is never split */
-.dq-credits p, .dq-credits ul, .dq-credits li { display: inline; }
+/* the credits read as one sentence; where it does not fit, the two names move under "Built by" together */
+.dq-credits p, .dq-credits li { display: inline; }
 .dq-credits p { margin-right: 6px; }
-.dq-credits li { white-space: nowrap; }
+.dq-credits ul { display: inline-block; white-space: nowrap; }
 .dq-credits li:not(:last-child)::after { content: "·"; margin: 0 8px; }
 .dq-credits a { display: inline-flex; align-items: center; min-height: 28px; color: var(--foreground); font-weight: 600; }
 .dq-credits a:hover { text-decoration: underline; text-underline-offset: 3px; }
