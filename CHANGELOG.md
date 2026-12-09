@@ -10,6 +10,7 @@ Every page follows the discussions in real time, and the page of a discussion th
 
 - **Lists update by themselves.** A subject's page and a level's page are drawn again in place when a discussion in them is confirmed, started, put on a break, ended or cancelled, with no reload.
 - **A waiting discussion updates by itself.** The page of a discussion that has not started turns into the live queue when the TA starts it, shows a table that was confirmed again, and says the page does not exist when the discussion is cancelled.
+- **Credits in the footer.** Every page names the two people who designed and built the site, Mohamed Ibrahim and Mahmoud Matter. Each name is a card that opens that person's own site in a new tab.
 - **`NEXT_PUBLIC_SOCKET_URL`.** The API's own live address. Set it in production so the board uses a real WebSocket.
 
 ### Changed
