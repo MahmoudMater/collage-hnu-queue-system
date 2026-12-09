@@ -541,18 +541,29 @@
 /* the last word before the footer */
 .dq-lp__close { text-align: center; }
 .dq-lp__close .dq-lp__cta { justify-content: center; }
-/* the footer is one centred column: the logo, the links, a short yellow rule, and who made the site */
-.dq-footer { display: grid; justify-items: center; gap: var(--space-2); padding: var(--space-12) 0 var(--space-8); border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); text-align: center; }
-.dq-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-6); }
+/* the footer is a two-by-two grid: the logo over one line about the site, and the links over who made it; one column on a phone */
+.dq-footer { display: grid; gap: var(--space-2); padding: var(--space-8) 0 var(--space-6); border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); }
+.dq-footer > .dq-logo { justify-self: start; }
+.dq-footer__about { max-width: 34ch; }
+.dq-footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-3); }
 .dq-footer nav a { transition: color .12s ease; }
 .dq-footer nav a:hover { color: var(--foreground); }
-.dq-credits { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .4em; margin-top: var(--space-3); font-size: 13px; }
-/* the rule sits on its own line above the sentence */
-.dq-credits::before { content: ""; flex: 0 0 100%; width: 100%; height: 2px; margin-bottom: var(--space-3); background: linear-gradient(var(--signal), var(--signal)) center / 32px 2px no-repeat; }
-.dq-credits a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--foreground); font-weight: 600; }
+/* who made the site: a small label, then the names under one another */
+.dq-credits { display: flex; align-items: baseline; gap: var(--space-4); }
+.dq-credits p { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.dq-credits a { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; color: var(--foreground); font-weight: 600; }
 .dq-credits a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* a finger needs a taller target than a mouse */
+@media (pointer: coarse) { .dq-credits a { min-height: 44px; } }
 .dq-credits svg { color: var(--muted); transition: transform .15s ease; }
 .dq-credits a:hover svg { transform: translate(1px, -1px); }
+@media (min-width: 720px) {
+  .dq-footer { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3) var(--space-12); padding-top: var(--space-12); }
+  .dq-footer > .dq-logo { grid-area: 1 / 1; align-self: center; }
+  .dq-footer__about { grid-area: 2 / 1; }
+  .dq-footer nav { grid-area: 1 / 2; justify-content: flex-end; margin-top: 0; }
+  .dq-credits { grid-area: 2 / 2; justify-content: flex-end; }
+}
 
 @media (min-width: 1024px) {
   .dq-lp__section--split > .dq-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-12); align-items: start; }

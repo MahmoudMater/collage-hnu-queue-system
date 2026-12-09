@@ -10,7 +10,7 @@ Every page follows the discussions in real time, and the page of a discussion th
 
 - **Lists update by themselves.** A subject's page and a level's page are drawn again in place when a discussion in them is confirmed, started, put on a break, ended or cancelled, with no reload.
 - **A waiting discussion updates by itself.** The page of a discussion that has not started turns into the live queue when the TA starts it, shows a table that was confirmed again, and says the page does not exist when the discussion is cancelled.
-- **A centred footer with credits.** The footer is one centred column: the logo, the links, a short yellow rule, and a line that names the two people who designed and built the site, Mohamed Ibrahim and Mahmoud Matter. Each name opens that person's own site in a new tab.
+- **A new footer with credits.** The footer is a two-by-two grid: the logo over one line about the site, and the links over the two people who built it, Mohamed Ibrahim and Mahmoud Matter. Each name opens that person's own site in a new tab. On a phone it is one column.
 - **`NEXT_PUBLIC_SOCKET_URL`.** The API's own live address. Set it in production so the board uses a real WebSocket.
 
 ### Changed
